@@ -1,0 +1,36 @@
+# Render manifest for deploying backend (API) and a seed job.
+# Do NOT include secrets here; set them in the Render dashboard (Environment).
+
+services:
+  - type: web
+    name: kemistpos-backend
+    env: node
+    plan: free
+    region: oregon
+    repo: https://github.com/kenny-web-254/seriesprokemist.git
+    branch: main
+    root: backend
+    buildCommand: ""
+    startCommand: "npm run start"
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: WHATSAPP_API_BASE
+        sync: false
+      - key: WHATSAPP_API_KEY
+        sync: false
+
+jobs:
+  - name: seed-database
+    type: job
+    repo: https://github.com/kenny-web-254/seriesprokemist.git
+    branch: main
+    root: backend
+    command: npm run seed
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
